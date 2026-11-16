@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Header
+from fastapi import APIRouter, HTTPException, Header, status
 from pydantic import BaseModel
 from tapipy.tapis import Tapis
 
@@ -92,7 +92,7 @@ async def run_job(job:Job, x_token:str=Header(...)):
 				{"arg": f"--bags={job.bags}"},
 				{"arg": f"--eval_type={job.eval_type}"},
 				{"arg": f"--gen_strat={job.gen_strat}"},
-				{"arg": f"--metric={job.metric.strip().replace(" ", "")}"},
+				{"arg": f"--metric={job.metric.strip().replace(' ', '')}"},
 				{"arg": f"--err_path={job.err_path}"},
 				{"arg": f"--params_path={job.params_path}"}
 			]
@@ -108,6 +108,16 @@ async def run_job(job:Job, x_token:str=Header(...)):
 	# creating tapis object
 	t = Tapis(base_url="https://icicleai.tapis.io", jwt=x_token)
 	# submitting job
-	res = t.jobs.submitJob(**job_dict)
-	# retunring tapis job unique identifier
-	return res.uuid
+	try:
+		res = t.jobs.submitJob(**job_dict)
+		return {
+			"success":True,
+			"uuid":res.uuid
+		}
+	except Exception as e:
+		err_message = getattr(e, "message", str(e))
+		print(f"err_message: {err_message}")
+		raise HTTPException(
+			status_code=status.HTTP_400_BAD_REQUEST,
+			detail=err_message
+		)
