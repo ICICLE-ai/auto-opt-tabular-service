@@ -64,11 +64,13 @@ The run_job endpoint requires the following inputs:
 
 6. billing_account: Account identifier used to bill the run to.
 
-7. ds_path_name: The name of the dataset where it is currently located.
+**FOR MORE INFORMATION ABOUT THE ds_path_name, ds_path_source_url, and ds_path PLEASE READ https://tapis.readthedocs.io/en/latest/technical/jobs.html#fileinputs.**
 
-8. ds_path_source_url: The url for where the dataset is curretly located. Used to move the dataset to where the computational resources are. This pathway must be reachable by tapis.
+7. ds_path_name: The name of the dataset where it is currently located. **[name]**
 
-9. ds_path: The name of the dataset once it is transferred to where the run will occur.
+8. ds_path_source_url: The url for where the dataset is curretly located. Used to move the dataset to where the computational resources are. This pathway must be reachable by tapis. **[sourceUrl]**
+
+9. ds_path: The name of the dataset once it is transferred to where the run will occur. **[targetPath]**
 
 10. task_type: The type of prediction being made. The acceptable values are "reg" and "class". "reg" is used for regression based tasks and "class" is used for classification based tasks. When "class" is passed as the task_type the number of classes will automatically be detected based on the dataset labels.
 
